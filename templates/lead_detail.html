@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% block title %}{{ lead.name }}{% endblock %}
+{% block content %}
+<a href="/leads" class="back-link"><i class="fas fa-arrow-left"></i> Back to Leads</a>
+
+<div class="lead-detail">
+    <div class="lead-header">
+        {% if lead.image_path %}
+        <img src="{{ url_for('static', filename=lead.image_path) }}" alt="" class="lead-header-img">
+        {% else %}
+        <div class="lead-header-icon">
+            {% if lead.category_group == 'Food & Beverage' %}
+            <i class="fas fa-utensils"></i>
+            {% elif lead.category_group == 'Beauty & Wellness' %}
+            <i class="fas fa-spa"></i>
+            {% elif lead.category_group == 'Health & Fitness' %}
+            <i class="fas fa-heartbeat"></i>
+            {% elif lead.category_group == 'Retail' %}
+            <i class="fas fa-shopping-bag"></i>
+            {% else %}
+            <i class="fas fa-building"></i>
+            {% endif %}
+        </div>
+        {% endif %}
+        <div>
+            <h1>{{ lead.name }}</h1>
+            <div class="lead-header-badges">
+                <span class="badge badge-{{ lead.status }}">{{ lead.status }}</span>
+                <span class="badge badge-{{ lead.priority }}">{{ lead.priority }}</span>
+                <span class="badge badge-group">{{ lead.category_group }}</span>
+                <span class="lead-score-badge">
+                    <i class="fas fa-chart-line"></i> {{ lead.lead_score }} pts
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Bar -->
+    <div class="quick-actions">
+        {% if lead.phone %}
+        <a href="tel:{{ lead.phone }}" class="quick-action-btn call">
+            <i class="fas fa-phone"></i> Call
+        </a>
+        {% endif %}
+        {% if lead.phone and lead.phone|is_mobile %}
+        <a href="{{ lead.phone|whatsapp_url }}" target="_blank" class="quick-action-btn whatsapp">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        {% endif %}
+        {% if lead.google_maps_url %}
+        <a href="{{ lead.google_maps_url }}" target="_blank" class="quick-action-btn maps">
+            <i class="fas fa-map-marker-alt"></i> Maps
+        </a>
+        {% endif %}
+        {% if lead.website_url %}
+        <a href="{{ lead.website_url }}" target="_blank" class="quick-action-btn website">
+            <i class="fas fa-globe"></i> Website
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="detail-grid">
+        <div class="detail-card">
+            <h3><i class="fas fa-info-circle"></i> Business Info</h3>
+            <dl>
+                <dt>Category</dt><dd>{{ lead.category }}</dd>
+                <dt>Group</dt><dd>{{ lead.category_group }}</dd>
+                <dt>Address</dt><dd>{{ lead.address or '-' }}</dd>
+                <dt>Area</dt><dd>{{ lead.area }}</dd>
+                <dt>Phone</dt>
+                <dd>
+                    {% if lead.phone %}
+                    <a href="tel:{{ lead.phone }}"><i class="fas fa-phone"></i> {{ lead.phone }}</a>
+                    {% else %}-{% endif %}
+                </dd>
+                <dt>Google Rating</dt>
+                <dd>
+                    {% if lead.google_rating %}
+                    <i class="fas fa-star" style="color: #f59e0b;"></i> {{ lead.google_rating }}
+                    {% else %}-{% endif %}
+                </dd>
+                <dt>Source</dt><dd>{{ lead.source }}</dd>
+                <dt>Added</dt><dd>{{ lead.created_at }}</dd>
+            </dl>
+        </div>
+
+        <div class="detail-card">
+            <h3><i class="fas fa-globe"></i> Web Presence</h3>
+            <dl>
+                <dt>Has Website</dt>
+                <dd>
+                    {% if lead.has_website %}
+                    <span class="badge badge-yes">Yes</span>
+                    {% else %}
+                    <span class="badge badge-no">No</span>
+                    {% endif %}
+                </dd>
+                {% if lead.website_url %}
+                <dt>Website</dt>
+                <dd><a href="{{ lead.website_url }}" target="_blank">{{ lead.website_url }}</a></dd>
+                {% endif %}
+                {% if lead.google_maps_url %}
+                <dt>Google Maps</dt>
+                <dd><a href="{{ lead.google_maps_url }}" target="_blank" class="btn btn-sm"><i class="fas fa-map"></i> Open</a></dd>
+                {% endif %}
+            </dl>
+        </div>
+
+        <!-- Priority & Follow-up -->
+        <div class="detail-card">
+            <h3><i class="fas fa-flag"></i> Priority & Follow-up</h3>
+
+            <div class="priority-section">
+                <label>Priority</label>
+                <div class="priority-toggle" data-lead-id="{{ lead.id }}">
+                    {% for p in priorities %}
+                    <button class="priority-btn {% if p == lead.priority %}active{% endif %} priority-{{ p }}"
+                            data-priority="{{ p }}">{{ p }}</button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="lead-score-section">
+                <label>Lead Score</label>
+                <div class="score-bar-container">
+                    <div class="score-bar" style="width: {{ [lead.lead_score, 100]|min }}%"></div>
+                    <span class="score-value">{{ lead.lead_score }} / 100</span>
+                </div>
+            </div>
+
+            <div class="followup-section">
+                <label>Next Follow-up</label>
+                <form method="post" action="/leads/{{ lead.id }}/followup" class="followup-form">
+                    <input type="date" name="next_followup" value="{{ lead.next_followup }}" class="input">
+                    <button type="submit" class="btn btn-sm"><i class="fas fa-save"></i></button>
+                </form>
+                {% if lead.next_followup %}
+                <div class="followup-info">
+                    <i class="fas fa-calendar"></i> {{ lead.next_followup }}
+                    {% if lead.next_followup < now %}
+                    <span class="overdue-badge">OVERDUE</span>
+                    {% endif %}
+                </div>
+                {% endif %}
+                {% if lead.last_contacted %}
+                <div class="last-contacted">
+                    <small>Last contacted: {{ lead.last_contacted }}</small>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div class="detail-card">
+            <h3><i class="fas fa-tasks"></i> Update Status</h3>
+            <form method="post" action="/leads/{{ lead.id }}/status" class="status-form">
+                <select name="status" class="input" id="status-select" data-lead-id="{{ lead.id }}">
+                    {% for s in statuses %}
+                    <option value="{{ s }}" {% if s == lead.status %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn">Update</button>
+            </form>
+        </div>
+
+        <!-- Images -->
+        <div class="detail-card">
+            <h3><i class="fas fa-camera"></i> Images</h3>
+
+            {% if lead.image_path %}
+            <div class="detail-image-wrapper">
+                <img src="{{ url_for('static', filename=lead.image_path) }}" alt="Business photo" class="detail-image lightbox-trigger">
+            </div>
+            {% endif %}
+
+            <form method="post" action="/leads/{{ lead.id }}/upload-image" enctype="multipart/form-data" class="upload-form">
+                <input type="hidden" name="field" value="image_path">
+                <label class="file-label">
+                    <i class="fas fa-upload"></i> Business Photo
+                    <input type="file" name="image" accept="image/*" class="file-input">
+                </label>
+                <button type="submit" class="btn btn-sm">Upload</button>
+            </form>
+
+            {% if lead.menu_image_path %}
+            <div class="detail-image-wrapper" style="margin-top:1rem;">
+                <img src="{{ url_for('static', filename=lead.menu_image_path) }}" alt="Menu card" class="detail-image lightbox-trigger">
+                <span class="image-label">Menu Card</span>
+            </div>
+            {% endif %}
+
+            <form method="post" action="/leads/{{ lead.id }}/upload-image" enctype="multipart/form-data" class="upload-form">
+                <input type="hidden" name="field" value="menu_image_path">
+                <label class="file-label">
+                    <i class="fas fa-utensils"></i> Menu Card
+                    <input type="file" name="image" accept="image/*" class="file-input">
+                </label>
+                <button type="submit" class="btn btn-sm">Upload</button>
+            </form>
+        </div>
+
+        {% if lead.google_maps_url %}
+        <div class="detail-card map-card">
+            <h3><i class="fas fa-map"></i> Location</h3>
+            <div class="map-embed">
+                <iframe
+                    width="100%"
+                    height="300"
+                    style="border:0; border-radius: 8px;"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps?q={{ (lead.name ~ ', ' ~ lead.address ~ ', Bangalore') | urlencode }}&output=embed">
+                </iframe>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="notes-section">
+        <h2><i class="fas fa-sticky-note"></i> Notes</h2>
+        <form method="post" action="/leads/{{ lead.id }}/notes" class="note-form">
+            <textarea name="content" class="input" rows="3" placeholder="Add a note..." required></textarea>
+            <button type="submit" class="btn"><i class="fas fa-plus"></i> Add Note</button>
+        </form>
+
+        <div class="notes-list">
+            {% for note in notes %}
+            <div class="note-card">
+                <div class="note-date"><i class="fas fa-clock"></i> {{ note.created_at }}</div>
+                <div class="note-content">{{ note.content }}</div>
+            </div>
+            {% else %}
+            <p class="empty">No notes yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" style="display:none;">
+    <div class="lightbox-overlay"></div>
+    <div class="lightbox-content">
+        <img id="lightbox-img" src="" alt="">
+        <button class="lightbox-close"><i class="fas fa-times"></i></button>
+    </div>
+</div>
+{% endblock %}

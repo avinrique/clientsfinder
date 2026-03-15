@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Leads{% endblock %}
+{% block content %}
+<div class="leads-header">
+    <h1><i class="fas fa-users"></i> Leads ({{ total }})</h1>
+    <div class="leads-header-actions">
+        <button class="btn btn-secondary btn-sm" id="view-toggle" title="Toggle card/table view">
+            <i class="fas fa-th-large"></i>
+        </button>
+        <a href="/leads/export?{{ request.query_string.decode() }}" class="btn btn-secondary btn-sm">
+            <i class="fas fa-download"></i> Export CSV
+        </a>
+    </div>
+</div>
+
+<div class="filters">
+    <form method="get" action="/leads" class="filter-form">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search name, address, phone..." class="input" id="search-input">
+        <select name="category_group" class="input">
+            <option value="">All Groups</option>
+            {% for g in groups %}
+            <option value="{{ g }}" {% if g == category_group %}selected{% endif %}>{{ g }}</option>
+            {% endfor %}
+        </select>
+        <select name="category" class="input">
+            <option value="">All Categories</option>
+            {% for c in categories %}
+            <option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+        <select name="area" class="input">
+            <option value="">All Areas</option>
+            {% for a in areas %}
+            <option value="{{ a }}" {% if a == area %}selected{% endif %}>{{ a }}</option>
+            {% endfor %}
+        </select>
+        <select name="status" class="input">
+            <option value="">All Statuses</option>
+            {% for s in statuses %}
+            <option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+        <select name="priority" class="input">
+            <option value="">All Priorities</option>
+            {% for p in priorities %}
+            <option value="{{ p }}" {% if p == priority %}selected{% endif %}>{{ p }}</option>
+            {% endfor %}
+        </select>
+        <select name="has_website" class="input">
+            <option value="">Website?</option>
+            <option value="0" {% if has_website == '0' %}selected{% endif %}>No Website</option>
+            <option value="1" {% if has_website == '1' %}selected{% endif %}>Has Website</option>
+        </select>
+        <button type="submit" class="btn"><i class="fas fa-filter"></i> Filter</button>
+    </form>
+</div>
+
+<!-- Table View -->
+<div id="table-view">
+<table class="data-table leads-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Area</th>
+            <th>Phone</th>
+            <th>Priority</th>
+            <th>Score</th>
+            <th>Rating</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for lead in leads %}
+        <tr onclick="window.location='/leads/{{ lead.id }}'" class="clickable-row">
+            <td>
+                <strong>{{ lead.name }}</strong>
+                <div class="lead-group-label">{{ lead.category_group }}</div>
+            </td>
+            <td>{{ lead.category }}</td>
+            <td>{{ lead.area }}</td>
+            <td>
+                {% if lead.phone %}
+                <a href="tel:{{ lead.phone }}" onclick="event.stopPropagation()" class="action-link" title="Call">
+                    <i class="fas fa-phone"></i> {{ lead.phone }}
+                </a>
+                {% else %}
+                -
+                {% endif %}
+            </td>
+            <td><span class="badge badge-{{ lead.priority }}">{{ lead.priority }}</span></td>
+            <td><span class="lead-score-mini">{{ lead.lead_score }}</span></td>
+            <td>{{ lead.google_rating or '-' }}</td>
+            <td><span class="badge badge-{{ lead.status }}">{{ lead.status }}</span></td>
+            <td class="actions-cell" onclick="event.stopPropagation()">
+                {% if lead.phone %}
+                <a href="tel:{{ lead.phone }}" class="action-icon" title="Call"><i class="fas fa-phone"></i></a>
+                {% endif %}
+                {% if lead.phone and lead.phone|is_mobile %}
+                <a href="{{ lead.phone|whatsapp_url }}" target="_blank" class="action-icon whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                {% endif %}
+                {% if lead.google_maps_url %}
+                <a href="{{ lead.google_maps_url }}" target="_blank" class="action-icon" title="Maps"><i class="fas fa-map-marker-alt"></i></a>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="9" class="empty">No leads found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<!-- Card View (hidden by default) -->
+<div id="card-view" class="card-grid" style="display:none;">
+    {% for lead in leads %}
+    <a href="/leads/{{ lead.id }}" class="lead-card">
+        <div class="lead-card-header">
+            {% if lead.image_path %}
+            <img src="{{ url_for('static', filename=lead.image_path) }}" alt="" class="lead-card-img">
+            {% else %}
+            <div class="lead-card-icon">
+                {% if lead.category_group == 'Food & Beverage' %}
+                <i class="fas fa-utensils"></i>
+                {% elif lead.category_group == 'Beauty & Wellness' %}
+                <i class="fas fa-spa"></i>
+                {% elif lead.category_group == 'Health & Fitness' %}
+                <i class="fas fa-heartbeat"></i>
+                {% elif lead.category_group == 'Retail' %}
+                <i class="fas fa-shopping-bag"></i>
+                {% else %}
+                <i class="fas fa-building"></i>
+                {% endif %}
+            </div>
+            {% endif %}
+            <span class="badge badge-{{ lead.priority }}">{{ lead.priority }}</span>
+        </div>
+        <div class="lead-card-body">
+            <h3>{{ lead.name }}</h3>
+            <p class="lead-card-meta">{{ lead.category }} &middot; {{ lead.area }}</p>
+            <div class="lead-card-footer">
+                <span class="badge badge-{{ lead.status }}">{{ lead.status }}</span>
+                <span class="lead-score-mini">{{ lead.lead_score }} pts</span>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+{% if total_pages > 1 %}
+<div class="pagination">
+    {% if page > 1 %}
+    <a href="?{{ pagination_qs }}&page={{ page - 1 }}" class="btn btn-sm">&laquo; Prev</a>
+    {% endif %}
+    <span class="page-info">Page {{ page }} of {{ total_pages }}</span>
+    {% if page < total_pages %}
+    <a href="?{{ pagination_qs }}&page={{ page + 1 }}" class="btn btn-sm">Next &raquo;</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
