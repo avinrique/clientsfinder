@@ -124,11 +124,11 @@ SEED_BUSINESSES = [
 
     # ── Yelahanka (Food) ─────────────────────────────────────────
     Business(name="Barbeque Nation Yelahanka", category="restaurant", address="1st Floor, Esteem Mall, Yelahanka", area="Yelahanka", phone="+91 80 6726 6000", has_website=True, website_url="https://www.barbequenation.com", google_rating=4.2, source="web_research", status="new"),
-    Business(name="Meghana Foods Yelahanka", category="restaurant", address="Attur Layout, Yelahanka New Town", area="Yelahanka", phone="+91 80 4211 6677", has_website=False, google_rating=4.3, source="web_research", status="new"),
+    Business(name="Meghana Foods Yelahanka", category="restaurant", address="Attur Layout, Yelahanka New Town", area="Yelahanka", phone="+91 80 4211 6677", has_website=True, website_url="https://meghanafoods.in", google_rating=4.3, source="web_research", status="new"),
     Business(name="Onesta Yelahanka", category="restaurant", address="Yelahanka New Town", area="Yelahanka", phone="+91 80 4370 9090", has_website=False, google_rating=4.1, source="web_research", status="new"),
     Business(name="Truffles Yelahanka", category="restaurant", address="Kogilu Main Road, Yelahanka", area="Yelahanka", phone="", has_website=False, google_rating=4.4, source="web_research", status="new"),
     Business(name="Third Wave Coffee Yelahanka", category="cafe", address="Yelahanka New Town Main Road", area="Yelahanka", phone="", has_website=True, website_url="https://thirdwavecoffeeroasters.com", google_rating=4.3, source="web_research", status="new"),
-    Business(name="Anand Sweets and Savouries", category="sweet_shop", address="Yelahanka Main Road", area="Yelahanka", phone="+91 80 2846 5599", has_website=False, google_rating=4.0, source="web_research", status="new"),
+    Business(name="Anand Sweets and Savouries", category="sweet_shop", address="Yelahanka Main Road", area="Yelahanka", phone="+91 80 2846 5599", has_website=True, website_url="https://anandsweets.in", google_rating=4.0, source="web_research", status="new"),
     Business(name="Magnolia Bakery Yelahanka", category="bakery", address="Yelahanka New Town", area="Yelahanka", phone="", has_website=False, google_rating=4.1, source="web_research", status="new"),
     Business(name="Cafe Darshini (Yelahanka)", category="cafe", address="Yelahanka Main Road", area="Yelahanka", phone="", has_website=False, google_rating=3.9, source="web_research", status="new"),
 
@@ -147,13 +147,13 @@ SEED_BUSINESSES = [
     Business(name="Naturals Family Salon & Spa Yelahanka", category="salon", address="Yelahanka New Town, Near Attur Layout", area="Yelahanka", phone="+91 80 4202 3344", has_website=True, website_url="https://www.naturals.in", google_rating=4.4, source="web_research", status="new"),
     Business(name="Lakme Salon Yelahanka", category="salon", address="Main Road, Yelahanka New Town", area="Yelahanka", phone="+91 80 4567 8900", has_website=True, website_url="https://www.lakmesalon.in", google_rating=4.5, source="web_research", status="new"),
     Business(name="Belle Salon and Spa", category="spa", address="Yelahanka New Town", area="Yelahanka", phone="+91 98456 78901", has_website=False, google_rating=4.6, source="web_research", status="new"),
-    Business(name="The Impression Spa Yelahanka", category="spa", address="Kogilu Main Road, Yelahanka", area="Yelahanka", phone="+91 99001 23456", has_website=False, google_rating=4.8, source="web_research", status="new"),
+    Business(name="The Impression Spa Yelahanka", category="spa", address="719, 1st Floor, New Town Main Road, 4th Phase, Yelahanka New Town", area="Yelahanka", phone="+91 99001 23456", has_website=True, website_url="https://impressionswellness.com", google_rating=4.8, source="web_research", status="new"),
 
     # ── Koramangala / Indiranagar (Beauty) ───────────────────────
-    Business(name="Bounce Salon & Spa", category="salon", address="80 Feet Road, Koramangala 4th Block", area="Koramangala", phone="+91 80 4150 2233", has_website=False, google_rating=4.5, source="web_research", status="new"),
+    Business(name="Bounce Salon & Spa", category="salon", address="80 Feet Road, Koramangala 4th Block", area="Koramangala", phone="+91 80 4150 2233", has_website=True, website_url="https://bouncehere.com", google_rating=4.5, source="web_research", status="new"),
     Business(name="Naturals Salon Koramangala", category="salon", address="5th Block, Koramangala", area="Koramangala", phone="+91 80 4123 4567", has_website=True, website_url="https://www.naturals.in", google_rating=4.4, source="web_research", status="new"),
     Business(name="Toni & Guy Essensuals", category="salon", address="100 Feet Road, Indiranagar", area="Indiranagar", phone="+91 80 4125 6789", has_website=True, website_url="https://www.toniandguy.com", google_rating=4.6, source="web_research", status="new"),
-    Business(name="Vurve Salon Indiranagar", category="salon", address="12th Main, HAL 2nd Stage, Indiranagar", area="Indiranagar", phone="+91 80 4200 5678", has_website=False, google_rating=4.8, source="web_research", status="new"),
+    Business(name="Vurve Salon Indiranagar", category="salon", address="12th Main, HAL 2nd Stage, Indiranagar", area="Indiranagar", phone="+91 80 4200 5678", has_website=True, website_url="https://vurvesalon.com", google_rating=4.8, source="web_research", status="new"),
 
     # ══════════════════════════════════════════════════════════════
     # HEALTH & FITNESS
@@ -174,8 +174,8 @@ SEED_BUSINESSES = [
 
     # ── Jayanagar / JP Nagar (Dental) ────────────────────────────
     Business(name="Sabka Dentist Jayanagar", category="dental_clinic", address="4th Block, Jayanagar", area="Jayanagar", phone="+91 80 4678 1234", has_website=True, website_url="https://www.sabkadentist.com", google_rating=4.4, source="web_research", status="new"),
-    Business(name="Lalitha Dental Speciality Centre", category="dental_clinic", address="JP Nagar 2nd Phase", area="JP Nagar", phone="+91 80 2658 9090", has_website=False, google_rating=4.8, source="web_research", status="new"),
-    Business(name="Nagu Dental Clinic", category="dental_clinic", address="JP Nagar 6th Phase", area="JP Nagar", phone="+91 80 2658 4455", has_website=False, google_rating=4.5, source="web_research", status="new"),
+    Business(name="Lalitha Dental Speciality Centre", category="dental_clinic", address="JP Nagar 2nd Phase", area="JP Nagar", phone="+91 80 2658 9090", has_website=True, website_url="https://ldsc.in", google_rating=4.8, source="web_research", status="new"),
+    Business(name="Nagu Dental Clinic", category="dental_clinic", address="JP Nagar 5th Phase", area="JP Nagar", phone="+91 80 2658 4455", has_website=True, website_url="https://nagudental.com", google_rating=4.5, source="web_research", status="new"),
 
     # ══════════════════════════════════════════════════════════════
     # RETAIL
